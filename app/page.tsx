@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Sparkles } from "lucide-react";
 import { Sidebar } from "../components/Sidebar";
 import { TopBar } from "../components/TopBar";
 import { Dashboard } from "../components/dashboard/Dashboard";
@@ -41,7 +42,37 @@ function AppShell() {
   );
 }
 
+function LoadingShell() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-background">
+      <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
+          <Sparkles className="h-6 w-6" aria-hidden />
+        </div>
+        <div>
+          <p className="font-display text-lg font-semibold tracking-tight">
+            Progress
+          </p>
+          <p className="mt-0.5 text-sm text-muted-foreground">
+            Loading your workspace…
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Page() {
+  // Defer rendering until after client mount. The seed data uses Math.random()
+  // and Date.now() at evaluation time, which would otherwise differ between
+  // SSR and client hydration and blow up the entire tree.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return <LoadingShell />;
+
   return (
     <AppProvider>
       <AppShell />
