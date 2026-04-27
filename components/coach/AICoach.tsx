@@ -1,3 +1,5 @@
+"use client";
+
 import { Send, Sparkles } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "../../lib/store";
@@ -25,11 +27,15 @@ export function AICoach() {
     });
   }, [coachMessages.length]);
 
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
+  const send = () => {
     if (!draft.trim()) return;
     sendCoachMessage(draft);
     setDraft("");
+  };
+
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    send();
   };
 
   const traits = [
@@ -91,7 +97,7 @@ export function AICoach() {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {
                   e.preventDefault();
-                  submit(e);
+                  send();
                 }
               }}
               rows={1}

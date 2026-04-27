@@ -1,3 +1,5 @@
+"use client";
+
 import { Sparkles, TrendingUp } from "lucide-react";
 import { useMemo } from "react";
 import {

@@ -1,3 +1,5 @@
+"use client";
+
 import { Flame, Minus, Plus } from "lucide-react";
 import { useApp } from "../../lib/store";
 import type { Habit } from "../../lib/types";

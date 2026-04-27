@@ -1,13 +1,15 @@
+"use client";
+
 import { useState } from "react";
-import { Sidebar } from "./components/Sidebar";
-import { TopBar } from "./components/TopBar";
-import { Dashboard } from "./components/dashboard/Dashboard";
-import { Schedule } from "./components/schedule/Schedule";
-import { Habits } from "./components/habits/Habits";
-import { Analytics } from "./components/analytics/Analytics";
-import { AICoach } from "./components/coach/AICoach";
-import { AppProvider } from "./lib/store";
-import type { ViewKey } from "./lib/types";
+import { Sidebar } from "../components/Sidebar";
+import { TopBar } from "../components/TopBar";
+import { Dashboard } from "../components/dashboard/Dashboard";
+import { Schedule } from "../components/schedule/Schedule";
+import { Habits } from "../components/habits/Habits";
+import { Analytics } from "../components/analytics/Analytics";
+import { AICoach } from "../components/coach/AICoach";
+import { AppProvider } from "../lib/store";
+import type { ViewKey } from "../lib/types";
 
 function AppShell() {
   const [view, setView] = useState<ViewKey>("dashboard");
@@ -39,7 +41,7 @@ function AppShell() {
   );
 }
 
-export default function App() {
+export default function Page() {
   return (
     <AppProvider>
       <AppShell />
